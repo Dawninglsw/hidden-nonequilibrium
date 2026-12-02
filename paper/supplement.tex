@@ -1,0 +1,101 @@
+\documentclass[10pt]{article}
+\usepackage[margin=0.95in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage[hidelinks]{hyperref}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\ind}{\mathbf 1}
+\renewcommand{\theequation}{S\arabic{equation}}
+\title{Supplemental Material for\\Sampling hidden nonequilibrium with three time-symmetric frames}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+
+\section{Hidden law and its two endpoint distributions}
+We use row-stochastic propagators. The two rings have states $(j,\sigma)$, $j\in\mathbb Z_{15}$, $\sigma\in\{+,-\}$. In the $+$ layer the rates for $j\to j+1$ and $j\to j-1$ are 2 and $0.01$; these rates are exchanged in the $-$ layer. At fixed $j$ the layer switches at $0.0001$ in either direction. The five background dimers have states $(a,b)$, $a\in\mathbb Z_5$, $b\in\{0,1\}$, and $b\to1-b$ at rate 5. The observation map $\ell$ gives $\lfloor j/3\rfloor$ on a ring and $a+b\bmod 5$ on a dimer. Let $Q_0$ have just the preceding rates and set its row sums to zero. With $\pi$ as in the Letter, $\pi Q_0=0$. Set $\Pi_{xy}=\pi_y$ and $Q=Q_0+r(\Pi-I)$. An independent reset may return to the same state; this construction fixes the off-diagonal rates and the diagonal convention. Writing $P_0(t)=\exp(tQ_0)$ and using $P_0(t)\Pi=\Pi P_0(t)=\Pi$ gives
+\begin{equation}
+ P(t)=e^{-rt}P_0(t)+(1-e^{-rt})\Pi.
+\end{equation}
+The same formula holds for the stationary adjoint. State-independent resetting and its spectral effect are standard~\cite{reset}. Here a redraw uses the full stationary distribution. The ring-swap permutation $S$ satisfies $Q^*=SQS$, $\pi S=\pi$, and $\ell\circ S=\ell$. For a stationary word, reversing time replaces each successive propagator by its adjoint in reverse order. The $S$ factors cancel at every diagonal label indicator. This proves label time symmetry at arbitrary sampling times with the intervals reversed. For $h>0$ the stationary currents on ring bonds persist because stationary resets add symmetric flows $\pi_x r\pi_y$.
+
+Write $B_{xz}=\ind_{\ell(x)=z}$, $u_j=1/5$, $l_{xj}=(P(t)^*B)_{xj}$, and $v_{xj}=(P(t)B)_{xj}$. Each label is equiprobable, with cyclic translation implemented by $j\mapsto j+3$ and $a\mapsto a+1$. Given middle label zero, the left and right endpoint table is
+\begin{equation}
+ J_{ij}=5\sum_{\ell(x)=0}\pi_x\, l_{xi}v_{xj}.
+ \label{eq:J}
+\end{equation}
+There are six ring and two dimer terms. The other middle labels give translated tables. The full three-frame probability equals the relevant table entry divided by five.
+
+\section{Composite equilibrium test and its exact power}
+Under an ordinary reversible stationary hidden chain with stochastic readout $B$, condition on the middle hidden state $x$ and observed label $c$. Both endpoints have distribution $(P(t)B)_{x\cdot}$ and independent emissions; the central readout updates the distribution of $x$ only. For any centrally indexed real score $s_c$,
+\begin{equation}
+ \EE[s_c(Y_0)s_c(Y_{2t})\mid X_t=x,Y_t=c]
+  =\left(\sum_j (P(t)B)_{xj}s_c(j)\right)^2 .
+\end{equation}
+For the signed indicator in the Letter let $a=\Prob(\text{active})$ and $d=\Prob(\text{same})-\Prob(\text{opposite})$; these last two events both require activity. Then $d\ge0$ under equilibrium, and $q=(1+d/a)/2$ for $a>0$. When $a=0$ only the prespecified $M=0$ rule is used. Under the constructed drive,
+\begin{equation}
+ a=J_{22}+J_{33}+J_{23}+J_{32},\qquad
+ d=J_{22}+J_{33}-J_{23}-J_{32}.
+\end{equation}
+Independent triples give a multinomial law on the three outcomes. Consequently $M\sim{\rm Bin}(N,a)$ and $K\mid M=m\sim{\rm Bin}(m,q)$. Let $b_m(k;p)={m\choose k}p^k(1-p)^{m-k}$. Let $k_m$ be the smallest $k$ with $\sum_{j\le k}b_m(j;1/2)\ge\alpha$. Write $\gamma_m=(\alpha-\sum_{j<k_m}b_m(j;1/2))/b_m(k_m;1/2)$. The conditional and total rejection probabilities are
+\begin{align}
+ f_m(q)&=\sum_{j<k_m} b_m(j;q)+\gamma_m b_m(k_m;q),\\
+ \beta_s(a,q)&=\sum_{m=0}^{N} b_N(m;a) f_m(q).
+ \label{eq:power}
+\end{align}
+Each $f_m$ decreases with $q$, establishing the uniform size guarantee after averaging over $M$. For $q<1/2$, $f_m(q)$ is also nondecreasing in $m$: the lower-tail test is most powerful for a fair coin versus a biased coin with bias $q$, and a test with one extra toss may ignore it. This proves monotonicity of \emph{full} power in $a$ at fixed $q<1/2$.
+
+\section{Construction of a long-clock equilibrium comparator}
+On a global reset select type A with probability $w$ and B otherwise. For A, draw a group $g\in\mathbb Z_5$ uniformly, then draw label $z$ with probability $m_{z-g}$. For B, draw $z$ uniformly. Use the states $(A,g,z)$ of positive mass and $(B,z)$, giving 20 states. Write $m^{A,g}_j=m_{j-g}$ and $m^B_j=1/5$. Local resets at rate $\log(v/u_T)/3$ preserve group and type $T$, drawing a fresh label from the local law. Global resets occur at rate $-\log v/3$. Each jump rule satisfies detailed balance with the law used in the global redraw. Given central label zero and central state, the endpoint distribution at time 3 in either direction is
+\begin{equation}
+ G_j=u_T\ind_{j=0}+(v-u_T)m^{T,g}_j+(1-v)/5 .
+\end{equation}
+The probability of A group $g$ conditional on this middle label is $w m_{-g}$, and that of B is $1-w$. Thus $H$ is the corresponding mixture of $GG^\top$, including the B term. All its entries are positive. At $(h,r)=(0.05,0.05)$ use
+\[
+ (w,v,u_A,u_B)=(0.8864,0.8993,0.00194,0.00001),\qquad
+ m=(0.49892,0,0.00216,0,0.49892).
+\]
+The reset parameters are a witness chosen to make the long-clock table close to the driven one. The large weight of A and its two dominant neighboring label offsets mimic a dimer, the third small weight admits occasional longer excursions, and B contributes a uniform local component. We specify every parameter so that no fitting step is needed to reproduce the bound. Any positive reversible table with its sixth moment below the binary threshold gives the same qualitative conclusion; the selected family need not minimize this moment. The driven and reversible laws both translate cyclically with the middle label, giving $m_6$ as in the Letter. Independence gives $m_6^N$ for the complete record. Conditioning the likelihood ratio of the record on rejection or acceptance, including any independent decision randomness, gives Eq.~(1) of the Letter by convexity of $x^6$. The left side is increasing in $\beta$ for $\beta>\alpha_0$ and decreasing in $\alpha_0$ for $\alpha_0<\beta$; the case of zero comparator size follows by absolute continuity. No optimality of the comparator is used.
+
+\section{Bounds throughout a parameter rectangle}
+Partition $[0.04,0.06]\times[0.05,0.10]$ into $20\times25$ closed cells, of widths 0.001 in $h$ and 0.002 in $r$. Write $\bar h$ for the midpoint of the cell's $h$ range, $k=\bar h/0.05$, $b=\exp[-3(r-0.05)]$. In each cell choose
+\begin{align}
+ w&=1-2.272h,& v&=b(0.860708+0.038592k),\\
+ u_A&=0.00194kb,&u_B&=0.00001b,\\
+ m_2&=0.00216k,&m_0&=m_4=(1-m_2)/2,\quad m_1=m_3=0 .
+\end{align}
+These probabilities give $0<w<1$ and $0<u_T<v<1$. Varying the comparator with the alternative is permissible: at each point the size constraint applies to every such comparator. The implemented short-clock decision rule is fixed.
+
+For fixed $r$ and fixed cell calibration $k$, both $H$ and $J$ are affine in $h$. The function $J^6/H^5=H(J/H)^6$ is jointly convex, so its sum attains a maximum at an $h$ endpoint. Increasing $r$ by $\Delta r$ independently replaces each endpoint label by an independent uniform label with probability $1-e^{-3\Delta r}$, leaving the middle label fixed. This holds for the driven process by the stationary reset formula, and for the comparator since $v,u_A,u_B$ acquire the same survival factor. In particular if $D_{xy}=e^{-3\Delta r}\ind_{x=y}+(1-e^{-3\Delta r})/5$, the transformed conditional tables are $D^\top JD$ and $D^\top HD$. Conditional Jensen's inequality contracts the likelihood-ratio moment under this common channel. Thus only the two $h$ endpoints at the lower $r$ edge are needed to upper-bound $m_6$ on each cell.
+
+For the short clock the no-reset survival $s=e^{-2.25r}$ enters each endpoint vector affinely. The activity is quadratic in $s$ and affine in $h$. One may enclose the quadratic either by its extrema or by its three Bernstein coefficients on the cell. Explicitly, with $l_0,l_1$ the left active probabilities for the two $s$ endpoints at a given microstate and $v_0,v_1$ the right ones, the coefficients for their product are $l_0v_0,(l_0v_1+l_1v_0)/2,l_1v_1$. Mix with the conditional weights in Eq.~\eqref{eq:J} using both $h$ endpoints. Uniform refresh gives zero signed endpoint mean. An unrefreshed background dimer containing the central label has only that label and a nearest neighbor, both scored zero. Thus only the rings contribute to the signed mean, and $d(t;h,r)=h e^{-2rt}d_{\mathrm{ring},0}(t)$, where the last factor is the signed product conditional on ring membership in the process with no reset. The activity includes the background and reset terms and does not have this factorization. The four corners therefore enclose $d$. With $d_{\max}<0$ on each cell we obtain $q\le(1+d_{\max}/a_{\max})/2=q_{\max}$. Using the monotonicities proved above, evaluate Eq.~\eqref{eq:power} at $a_{\min},q_{\max}$ and discard the nonnegative terms $m>40$ to obtain a lower bound $L_s$.
+
+\emph{Arithmetic and reproduction.} The independent script \texttt{interval\_clocks.py} uses rationals and integer endpoints on a grid of spacing $10^{-42}$, rounding interval operations outwards. It computes the actions of $(I+Q_0/6)^j$ and its time reverse on the label indicators from integer matrices. The Poisson expansion with mean $6t$ is truncated after $j=120$. Every omitted contribution to an endpoint probability lies between zero and
+\[
+ e^{-6t}\frac{(6t)^{121}}{121!}\frac{1}{1-6t/122}<10^{-34}
+ \quad(t=2.25,3).
+\]
+Exponentials of nonpositive rationals of magnitude at most 18 are bracketed using consecutive Taylor sums through degrees 140 and 141. The one-dimensional binary expression on the left of Eq.~(1) of the Letter is evaluated at $\beta=L_s-0.0012,\alpha_0=0.05$. Its lower endpoint exceeds the upper endpoint of $m_6^{333}$ in every cell; the smallest excess is greater than $0.0046$. This proves the probability gap in the Letter. For each of the three table entries we also enclose the full sign-test power, upper-bounding the omitted $m>40$ contribution by its binomial probability, and substitute the displayed long-clock upper bound into the binary inequality. The script checks short-clock rounding to nearest 0.001 percentage point and proves that all long-clock upper bounds round outward. The decimal diagnostic script prints lower bounds by rounding down and upper bounds by rounding up. A separate decimal calculation, \texttt{clock\_robustness.py}, solves the binary bound directly by bisection. Its least favorable cell was $[.040,.041]\times[.050,.052]$, with short power bounded below by 0.10082398 and long power bounded above by 0.09959889. The interval proof does not require identification of a least favorable cell. All design parameters specified by finite decimals are interpreted as exact rationals.
+
+\section{Equilibrium calibration on one continuous movie}
+For the passive counterexample define $\Pi_{ij}=1/5$, $Q=\lambda(\Pi-I)$ and $\lambda=-\log(3/8)/1.125$. The half-spacing increment $Z_n=Y_{n+1}-Y_n$ modulo five is independent of the current state and previous increments and has probabilities $(1/2,1/8,1/8,1/8,1/8)$. Over a full spacing $2\delta$ each of the increments 2 and 3 has probability $11/64$ (the refresh survival is $9/64$). In every triple the two successive full-spacing increments are independent. Consequently $a=121/1024$ and $q=1/2$ under both extraction protocols.
+
+For triples $(i,i+2,i+4)$ define $A=(Z_i+Z_{i+1})\bmod5$, $B'=(Z_{i+2}+Z_{i+3})\bmod5$. Activity requires $A,B'\in\{2,3\}$, and the endpoint signs agree when $A\ne B'$ because the left displacement is reversed. Initialize a probability array for three independent increments $(u,v,w)$ and counters $(M,K)=(0,0)$. Upon drawing $\ell$ update to $(v,w,\ell)$, increasing the counts with the preceding rule at $A=u+v$, $B'=w+\ell$ modulo five. After 333 updates sum the probability of each state times the conditional rejection function $\ind_{K<k_M}+\gamma_M\ind_{K=k_M}$. Discarding paths with $M>80$ gives a lower bound, and assigning unit rejection probability to all discarded paths gives an upper bound. The retained probability is $0.99999812029$; rounding the resulting rejection bounds outwards yields the range in the Letter. \texttt{trajectory\_calibration.py} implements the recursion and checks it against direct enumeration of all $5^6$ increment strings for three windows. Finite-memory embedding for counting overlapping patterns is classical~\cite{patterns}. Here it calibrates a randomized count with a random activity denominator.
+
+In the half-spacing recursion four incoming additions suffice for each fixed combination of the new increment and the previous two increments leading to a given updated count. The nonzero step probabilities are binary fractions, and any nonzero trajectory weight is at least $8^{-336}=2^{-1008}$. Equivalently summing over at most five candidate oldest increments needs four serial additions per state per update. Thus positive-path propagation remains in the normal double range, and the $10^{-9}$ outward margin used in the program exceeds the accumulated double-precision summation error (fewer than 1500 serial roundings including terminal state summation). An individual terminal rejection-weight product can underflow only with negligible absolute error at this margin.
+
+For consecutive full-spacing triples $(i,i+1,i+2)$, condition on the entire sequence of full increments being active or inactive. The orientations of all active increments are independent fair signs. An active triple joins two consecutive active increments. The resulting graph on active increments is a union of paths. On each path, the first sign together with all successive sign products is in bijection with all vertex orientations, so its edge products are independent fair signs. The sign count therefore has the exact binomial reference law in this particular equilibrium process. Both protocols use $333$ triples; their different total durations make this a calibration example rather than a power comparison at fixed duration.
+
+\section{Observable regeneration and elapsed time}
+Restrict attention to systems with a physically identified Poisson stream of resets of rate $r_*=0.03$. At such a mark the hidden state is redrawn independently from its stationary law. The baseline driven process allows this split since $r\ge0.05$. The comparators allow it since $-\log(v)/3>0.0325$ in the specified rectangle. For a null with this observation resource the state between starts follows its ordinary reversible dynamics. Begin at stationarity, retain a block of length six, wait for the first subsequent mark and start the next block at that mark. Discard any within-block marks. This gives independent stationary blocks and independent exponential inter-block waits. The waits have the same law under both models. The cost for all blocks has distribution $1998+\mathrm{Gamma}(332,\text{rate }0.03)$. For the deadline $D=15100$ the completion probability is
+\[
+ c=1-e^{-393.06}\sum_{j=0}^{331}\frac{393.06^j}{j!}
+   =0.99927186\ldots .
+\]
+On timeout the short rule rejects with independent probability 0.05. Its size remains at most 0.05; its power drops by at most $0.95(1-c)$. A complete product experiment with independent waits can simulate the long-clock protocol up to deadline, including any scheduled labels from a partially completed block. Hence its power upper bound still applies for tests using those data. We obtain a gap exceeding $0.0012-0.95(1-c)>0.000508$. The rational certificate verifies the completion probability independently: sum the Poisson weights relative to weight one at $j=0$ through $j=800$ and bound the remaining mass by the first omitted weight times $1/(1-393.06/802)$. Taking the ratio of the first 332 weights to this bracket for the full sum bounds $1-c$ without evaluating an exponential. This protocol assumes externally identifiable resets and withholds unscheduled label observations. Rate and observation assumptions are substantive whenever one tries to replace independent preparations with a single record.
+
+\begin{thebibliography}{9}
+\bibitem{reset} D. C. Rose, H. Touchette, I. Lesanovsky, and J. P. Garrahan, Spectral properties of simple classical and quantum reset processes, \emph{Phys. Rev. E} \textbf{98}, 022129 (2018), Eqs.~(10)--(14), \href{https://doi.org/10.1103/PhysRevE.98.022129}{doi:10.1103/PhysRevE.98.022129}.
+\bibitem{patterns} M. E. Lladser, M. D. Betterton, and R. Knight, Multiple pattern matching: A Markov chain approach, \emph{J. Math. Biol.} \textbf{56}, 51--92 (2008), Theorem~4, \href{https://doi.org/10.1007/s00285-007-0109-3}{doi:10.1007/s00285-007-0109-3}.
+\end{thebibliography}
+\end{document}
